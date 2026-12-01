@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PromptVault</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="pv-header">
+    <h1>PromptVault</h1>
+    <p class="pv-subtitle">Save &amp; insert prompts on ChatGPT, Gemini &amp; Claude</p>
+  </header>
+
+  <main class="pv-main">
+    <section class="pv-card" aria-labelledby="save-heading">
+      <h2 id="save-heading">Save New Prompt</h2>
+      <form id="prompt-form" autocomplete="off">
+        <label for="prompt-title">Title</label>
+        <input
+          type="text"
+          id="prompt-title"
+          placeholder="e.g., Code Reviewer"
+          required
+        />
+
+        <label for="prompt-tags">Tags (comma-separated)</label>
+        <input
+          type="text"
+          id="prompt-tags"
+          placeholder="e.g., coding, debug, python"
+        />
+
+        <label for="prompt-body">Prompt</label>
+        <textarea
+          id="prompt-body"
+          rows="4"
+          placeholder="Write your reusable prompt here..."
+          required
+        ></textarea>
+
+        <button type="submit" class="pv-btn pv-btn-primary">Save Prompt</button>
+      </form>
+    </section>
+
+    <section class="pv-card" aria-labelledby="library-heading">
+      <div class="pv-library-top">
+        <h2 id="library-heading">Saved Prompts</h2>
+        <span id="prompt-count" class="pv-count">0</span>
+      </div>
+
+      <input
+        type="search"
+        id="search-input"
+        placeholder="Search by title, tag, or text..."
+        aria-label="Search prompts"
+      />
+
+      <div id="status-banner" class="pv-status" role="status" aria-live="polite"></div>
+
+      <ul id="prompt-list" class="pv-list"></ul>
+    </section>
+  </main>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
